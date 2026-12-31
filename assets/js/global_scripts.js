@@ -17,6 +17,9 @@ if (isDarkMode == 0 || isDarkMode == null) {
 
 $(document).ready(function () {
 
+	// Link the sidebar CircuitVerse heading back to the main CircuitVerse site
+	$('a.site-title').attr('href', 'https://circuitverse.org/');
+
 	//dark mode functionality
 	var a = $('a.site-button:contains("mode")');
 
