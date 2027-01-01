@@ -40,19 +40,21 @@
 		}
 	})
 
-	// Progress-bar 
-	const progress_bar = document.querySelector('#progress-bar')
-	const main_content= document.querySelector('#main-content-wrap')
+	// Measure the article after layout, including visits to anchored sections.
+	$(document).ready(function () {
+		const progressBar = document.getElementById('progress-bar');
+		const content = document.querySelector('.main-content-wrap');
+		if (!progressBar || !content) return;
 
-	const animateProgressBar = () => {
-		let scrollDistance = -main_content.getBoundingClientRect().top;
-		let progressWidth = (scrollDistance / (main_content.getBoundingClientRect().height - document.documentElement.clientHeight ) )*100;
-		if(progressWidth<6){
-			progress_bar.style.width = 0 + '%';
+		function updateProgress() {
+			const { top, height } = content.getBoundingClientRect();
+			const distance = height - document.documentElement.clientHeight;
+			const percent = distance > 0 ? (-top / distance) * 100 : 0;
+			progressBar.style.width = percent < 6 ? '0%' : Math.min(percent, 100) + '%';
 		}
-		else{
-			progress_bar.style.width = progressWidth + '%';
-		}
-	}
-	window.addEventListener('scroll',animateProgressBar);
+
+		updateProgress();
+		window.addEventListener('scroll', updateProgress);
+		window.addEventListener('resize', updateProgress);
+	});
 </script>
