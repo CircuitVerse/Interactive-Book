@@ -36,15 +36,13 @@ Latches are basic storage elements that operate with signal levels (rather than 
 ## Differences between latches and flip-flops
 
 
-| Latches       | Flip-flops     |
-|:------------|:--------------|
-| Level triggered | Edge triggered |
-| Asynchronous device | Synchronous device |
-| Doesn't contain clock signal | Contains a clock signal |
-| It will change its state as long as it is enabled | It will change its state only during a given clock cycle |
-| Consumes less power | Consumes more power |
-| Faster | Slower |
-| Examples: D-Latch, T-Latch | Examples: D-Flip flop, T-Flop flop |
+| Latches | Flip-flops |
+|:---|:---|
+| Respond throughout the active enable level | Sample at the active clock edge |
+| An enable can be driven by a clock phase or another control signal | A clock transition controls normal data capture |
+| A transparent D latch follows D while enabled and holds its value otherwise | A D flip-flop holds its sampled value between active edges |
+
+Switching activity, circuit implementation and load determine power and timing. Compare the devices under the same operating conditions.
 
 ## Sub-modules
 
@@ -74,7 +72,7 @@ A 2-input NOR gate produces an output, which is the complement of another input 
 
 - If R = 1, then next state Q(t + 1) will be equal to ‘0’ irrespective of present state, Q(t) values.
 
-At any time, only of those two inputs should be ‘1’. If both inputs are ‘1’, then the next state Q(t + 1) value is undefined.
+With enable high, S = R = 0 holds the previous state. Setting both inputs to 1 drives both NOR outputs low, so they cease to be complements. Releasing both inputs together can leave the final stored state unpredictable.
 
 ## State table 
 
@@ -102,7 +100,7 @@ There is one drawback of SR Latch. That is the next state value can’t be predi
 
 {% include image.html url="/assets/images/d_latch.jpg" description="" %}
 
-This circuit has single input D and two outputs Q(t) & Q(t)’. D Latch is obtained from SR Latch by placing an inverter between S amp;& R inputs and connect D input to S. That means the combinations, having same values, of S & R are eliminated. 
+For an active-high gated D latch, the internal NOR latch receives S = E AND D and R = E AND (NOT D). When E = 0, both are zero and the latch holds its previous value. The next two cases assume E = 1.
 
 - If D = 0 → S = 0 & R = 1, then next state Q(t + 1) will be equal to ‘0’ irrespective of present state, Q(t) values. This is corresponding to the second row of SR Latch state table.
 
@@ -110,10 +108,11 @@ This circuit has single input D and two outputs Q(t) & Q(t)’. D Latch is obtai
 
 ## State table
 
-| D      | Q(t + 1)    |
-|:------:|:-----:|
-| 0      | 0     |
-| 1      | 1     |
+| E | D | Q(t + 1) |
+|:---:|:---:|:---:|
+| 0 | X | Q(t) |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
 
 
 Therefore, D Latch Hold the information that is available on data input, D. That means the output of D Latch is sensitive to the changes in the input, D as long as the enable is High.
@@ -129,7 +128,7 @@ In this module, you implemented various Latches by providing the cross coupling 
 
 ## Introduction
 
-JK latch is similar to RS latch. This latch consists of 2 inputs J and K as shown in the below figure. The ambiguous state has been eliminated here: when the inputs of Jk latch are high, then output toggles. The output feedback to inputs is the only difference that can be seen here, which is not there in the RS latch.
+Both SR and JK latches store state through feedback. A JK latch also feeds the complementary outputs back into the input logic. For one update, J = K = 1 complements the stored bit. A long active level can allow repeated toggles.
 
 {% include image.html url="/assets/images/jk_latch.png" description="" %}
 
@@ -148,7 +147,7 @@ JK latch is similar to RS latch. This latch consists of 2 inputs J and K as show
 
 ## Introduction
 
-T latch is formed when the inputs of the JK latch are shorted. When the input is high, then the  output toggles.
+Tie J and K together to form the T input. The table shows a single enabled update. A level-sensitive implementation may toggle repeatedly while T and the enable stay high.
 
 ## State table 
 
@@ -161,7 +160,7 @@ T latch is formed when the inputs of the JK latch are shorted. When the input is
 
 {:.quiz}
 
-1. The inputs of an SR latch includes ?
+1. How many inputs and outputs does a basic cross-coupled NOR SR latch have, excluding any enable circuitry?
 	*  1 input & 3 outputs
 	*  4 inputs only
 	*  3 inputs & 1 output
@@ -179,7 +178,7 @@ T latch is formed when the inputs of the JK latch are shorted. When the input is
 	1. RS latch
 	*  None of the above
 
-4. When the T latch output will toggle ?
+4. Which T input requests a toggle during an enabled update?
     *  Input is low
 	1. Input is high
 	*  Output is high

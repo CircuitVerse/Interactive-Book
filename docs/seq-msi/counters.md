@@ -113,13 +113,13 @@ The JA and KA inputs of FF-A are tied to logic 1. So FF-A will work as a toggle 
 <iframe width="100%" height="400px" src="https://circuitverse.org/simulator/embed/94302" id="counter_08" scrolling="no" webkitAllowFullScreen mozAllowFullScreen allowFullScreen></iframe>
 <br>
 
-- **Ring counter:** The ring counter is a application of shift register, in which the output of last flip flop is connected to input of first flip flop. In ring counter if the output of any flip flop is 1, then the output of remaining flip flops is 0. The Ring counters transfers the same output throughout the circuit.
+- **Ring counter:** Feed the final stage back to the first. Initialize exactly one stage to 1 for a one-hot sequence. Rotation preserves the number of ones, so a starting pattern with two ones will keep both.
 
 {% include image.html url="/assets/images/ring_counter.png" description="" %}
 <br>
 <iframe width="100%" height="400px" src="https://circuitverse.org/simulator/embed/97207" id="counter_09" scrolling="no" webkitAllowFullScreen mozAllowFullScreen allowFullScreen> </iframe>
 
-- **Johnson's counter or twisted ring counter:** The Johnson counter is a modification of ring counter. In this the inverted output of the last stage flip flop is connected to the input of first flip flop. If we use n flip flops to design the Johnson counter, it is known as 2n bit Johnson counter or Mod 2n Johnson counter.
+- **Johnson counter:** Feed the complement of the final output to the first input. Starting from all zeros, n flip-flops store n bits and traverse 2n states. For example, a three-bit Johnson counter has six states.
 
 {% include image.html url="/assets/images/johnson's_counter.png" description="" %}
 <br>

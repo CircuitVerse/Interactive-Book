@@ -31,8 +31,7 @@ Before getting into the _race around condition_, let us have a look at the JK fl
 | 1 | 1 | 0 | 1 | 0 | Set |
 | 1 | 1 | 1 | Opposite of previous | Opposite of previous | Toggle |
 
-Here, Q is the present state and Q' is the next state. 
-As you can see, when J, K and Clock are equal to 1, toggling takes place, i.e. The next state will be equal to the complement of the present state.
+Q and Q' are complementary outputs observed at the same time. With J = K = 1, one enabled update complements the previous Q.
 
 Now, let us look at the timing diagram of JK flip-flop.
 
@@ -46,24 +45,17 @@ Let us look at the timing diagram of JK flip-flop when the race around condition
 
 {% include image.html url="/assets/images/JK_timingdiagram_race.png" description="" %}
 
-As you already know, when J, K and Clock are equal to 1, toggling takes place. Here, propagation delay has also been reduced, so the output will be given out at the instant input is given. So there is a toggling again.
-Therefore, whenever Clock is equal to 1 there are consecutive toggling.
-This condition is called as **Race around condition**.
-To put it in words, " For JK flip-flop if J, K and Clock are equal to 1 the state of flip-flop keeps on toggling which leads to uncertainty in determining the output of the flip-flop. This problem is called  Race around the condition. "'
-This condition also exists in T flip-flop since T flip-flop also has toggling options.
+With J = K = 1 in a level-sensitive circuit, the first toggle takes a finite time. If the output can feed back and trigger another toggle before the enable closes, the final state depends on how many toggles fit into the pulse. This is **race around**. The same risk applies when J and K are tied high as a T input.
 
 ## Methods to eliminate race around condition
 
-There are three methods to eliminate race around condition as described below:
+### Pulse timing
 
-### Increasing the delay of flip-flop
-
-The propagation delay (delta t) should be made greater than the duration of the clock pulse (T).
-But it is not a good solution as increasing the delay will decrease the speed of the system.
+The active pulse width is only part of the period T. For example, a 10 ns clock with a 40% high duty cycle is high for 4 ns. A pulse must allow the intended update while preventing a second feedback transition. Relying on a fixed delay is fragile because delays vary with operating conditions.
 
 ### Use of edge-triggered flip-flop
  
-If the clock is High for a time interval less than the propagation delay of the flip flop then racing around condition can be eliminated. This is done by using the edge-triggered flip flop rather than using the level-triggered flip-flop.
+An edge-triggered flip-flop samples at its specified transition. Holding the clock high afterward creates no additional sampling edges. The device still requires its specified minimum pulse widths and setup and hold times.
 
 ### Use of master-slave JK flip-flop
 
@@ -77,13 +69,11 @@ This is done by using Master-Slave JK flip-flop.
    * Contamination delay
    * Rise time
    * Edge rate
-2. What are the methods to eliminate race around condition ?
-   1. All of these
-   * Edge-triggered flip-flop
-   * Master-slave JK flip-flop
-   * Increase flip-flop delay
-3. Which among the following is the race around condition ?
-   1. J=1,K=1,Clock=1
-   * S=1,R=1,Clock=1
-   * J=0,K=0,Clock=0
-   * All of these
+2. Which design separates input capture and output transfer into opposite clock phases?
+   1. A master-slave JK flip-flop
+   * A single transparent D latch
+   * A combinational XOR gate
+3. What causes race around in an enabled level-sensitive JK circuit?
+   1. J and K are both high and the pulse allows repeated feedback transitions.
+   * J and K are both low.
+   * The clock is held at its inactive level.

@@ -148,17 +148,14 @@ The rest of the connections are the same as those of n-bit parallel adder is sho
 
 # N-bit parallel subtractor
 
-The subtraction can be carried out by taking the 1's or 2's complement of the number to be subtracted. 
-For example, you can perform the subtraction (A-B) by adding either 1's or 2's complement of B to A. 
-That means you can use a binary adder to perform the binary subtraction.
+For n-bit two’s complement subtraction, add A, the bitwise complement of B, and a carry-in of 1. Keep the low n bits. In one’s complement arithmetic, add the complement of B to A and add any carry-out back into the least significant position.
 
 
 ## 4-bit parallel subtractor
 
-The number to be subtracted (B) is first passed through inverters to obtain its 1's complement. 
-The 4-bit adder then adds A and 2's complement of B to produce the subtraction. 
-S3 S2 S1 S0 represents the result of binary subtraction (A-B) and carry output Cout represents the polarity of the result. 
-If A > B Cout = 0 and the result of binary form (A-B) then Cout = 1 and the result is in the 2's complement form.
+The inverters supply the complement of B and the first carry-in supplies the extra 1. The four sum bits give (A − B) modulo 16.
+
+For unsigned operands, Cout = 1 means no borrow (A ≥ B). Cout = 0 means a borrow (A < B). For example, 5 − 3 gives 0010 with Cout = 1, while 3 − 5 gives 1110 with Cout = 0. For signed operands, check signed overflow before interpreting the sign bit.
 
 
 ## Block diagram
@@ -173,7 +170,7 @@ If A > B Cout = 0 and the result of binary form (A-B) then Cout = 1 and the resu
 
 {:.quiz}
 
-1. Consider a half adder circuit - for which of the following inputs A,B the sum (S) output is same ?
+1. Which input pairs A, B give a half-adder sum bit of 0? Select all that apply.
 	1. 0,0
 	* 0,1
 	* 1,0

@@ -66,9 +66,10 @@ In the example above, we add the numbers from right to left. First, 0 + 1 = 1, s
    * 1101
    * 1110
    * 1100
-2. `11111111` + `00100000` = `100011111` is an example of `______`
-   1. Overflow error
-   * 8 bit binary addition
+2. What happens when an unsigned 8-bit register stores the sum of `11111111` and `00100000`?
+   1. The sum overflows and the register holds `00011111`.
+   * The register stores all nine bits of `100011111`.
+   * The register holds `11111111` without a carry.
 3. What is the answer to `01101011` + `01010100`= ?
    1. 10111111
    * 01111011

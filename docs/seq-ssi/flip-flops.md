@@ -32,19 +32,17 @@ In second module, you can directly implement the flip-flop, which is edge sensit
 ## Differences between latches and flip-flops
 
 
-| Latches       | Flip-flops     |
-|:------------|:--------------|
-| Level triggered | Edge triggered |
-| Asynchronous device | Synchronous device |
-| Doesn't contain clock signal | Contains a clock signal |
-| It will change its state as long as it is enabled | It will change its state only during a given clock cycle |
-| Consumes less power | Consumes more power |
-| Faster | Slower |
-| Examples: D-Latch, T-Latch | Examples: D-Flip flop, T-Flop flop |
+| Latches | Flip-flops |
+|:---|:---|
+| Respond throughout the active enable level | Sample at the active clock edge |
+| An enable can be driven by a clock phase or another control signal | A clock transition controls normal data capture |
+| A transparent D latch follows D while enabled and holds its value otherwise | A D flip-flop holds its sampled value between active edges |
+
+Switching activity, circuit implementation and load determine power and timing. Compare the devices under the same operating conditions.
 
 
 ## Sub-modules
-Now let us implement various flip-flops by providing the cross coupling between NOR gates. You can also implement these flip-flops by using NAND gates, as well.
+A pair of cross-coupled NOR or NAND gates forms a latch. To build a flip-flop, add clock-controlled stages that isolate the stored output from changes at the input between sampling edges.
 
 1. [SR flip-flop](#sr_flipflop)
 2. [D flip-flop](#d_flipflop)
@@ -253,14 +251,11 @@ The output of T flip-flop always toggles for every positive transition of the cl
 
 ## Introduction
 
-Master-slave JK flip-flop is designed to eliminate the race around condition in JK flip-flop and it is constructed by using two JK flip-flops as shown in the circuit diagram below.
+A master-slave JK flip-flop uses two latches enabled on opposite clock levels. Only one stage is transparent at a time.
 
 {% include image.html url="/assets/images/masterslave_jk_flipflop.png" description="" %}
 
-The first flip-flop is called the _master_, and it is driven by the positive clock cycle.
-The second flip-flop is called the _slave_, and it is driven by the negative clock cycle.
-During the positive clock cycle, master flip-flop gives the intermediate output but slave flip-flop will not give the final output.
-During the negative clock cycle, slave flip-flop gets activated and copies the previous output of the master flip-flop and produces the final output.
+In this design, the master is enabled while the clock is high and the slave holds its previous value. When the clock falls, the master closes and the slave copies the stored value.
 
 ## Master-slave JK flip-flop constructed by using NAND gates
 
@@ -268,13 +263,13 @@ During the negative clock cycle, slave flip-flop gets activated and copies the p
 
 ## State table
 
-| Clock | J | K | Q(n+1) | Comments |
+| Clock | J | K | Q(n+1) | Operation |
 |:---:|:-:|:-:|:------:|:----------:|
-| 0 | X | X | Q(n)  | No change |
-| 1 | 0 | 0 | Q(n)  | No change |
-| 1 | 0 | 1 | 0     | Reset     |
-| 1 | 1 | 0 | 1     | Set       |
-| 1 | 1 | 1 | Q(n)' | Toggle    |
+| No falling edge | X | X | Q(n) | Hold |
+| Falling edge | 0 | 0 | Q(n) | Hold |
+| Falling edge | 0 | 1 | 0 | Reset |
+| Falling edge | 1 | 0 | 1 | Set |
+| Falling edge | 1 | 1 | Q(n)' | Toggle |
 
 Here, Q(n) is the present state and Q(n+1) is the next state.
 
@@ -310,12 +305,7 @@ Q(n+1) = Q(n)'J + Q(n)K'
 <iframe width="100%" height="400px" src="https://circuitverse.org/simulator/embed/47630" id="masterslave_jk_flipflop_01" scrolling="no" webkitAllowFullScreen mozAllowFullScreen allowFullScreen> </iframe>
 
 ### Race-Around Condition
-In a standard JK flip-flop with J=1, K=1, the output 
-toggles as long as the clock is HIGH. If the clock pulse 
-is wide enough, the output feeds back and toggles multiple 
-times in one clock cycle — this is the race around condition. 
-Master-slave solves this by separating the capture (master, 
-positive edge) from the output (slave, negative edge).
+In a level-sensitive JK circuit with J = K = 1, feedback can trigger several toggles during a sufficiently long active pulse. In the master-slave circuit, the output stage holds its value while the master is transparent. The output updates when the slave opens.
 
 
 ---

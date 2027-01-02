@@ -27,7 +27,7 @@ Multiplexer is a special type of combinational circuit.
 There are n-data inputs, one output and m select inputs with 2<sup>m</sup> = n. 
 It is a digital circuit which selects one of the n data inputs and routes it to the output. 
 The selection of one of the n inputs is done by the selected inputs. Depending on the digital code applied at the selected inputs, one out of n data sources is selected and transmitted to the single output Y. 
-E is called the strobe or enable input which is useful for the cascading. It is generally an active low terminal that means it will perform the required operation when it is low.
+The enable input E controls whether the multiplexer passes the selected signal. The tables below use active-high enable (E = 1). An active-low device is enabled at E = 0.
 
 
 ## Block diagram
@@ -87,13 +87,13 @@ The 8 : 1 multiplexer has 8 inputs and 3 control signals.
 
 <iframe width="100%"  height="400px" src="https://circuitverse.org/simulator/embed/44766" id="mux_03" scrolling="no" webkitAllowFullScreen mozAllowFullScreen allowFullScreen> </iframe>
 
-You can implement a 8 : 1 multiplexer by chaining **two** 4 : 1 multiplexers, like this:
+For an 8 : 1 multiplexer, use two 4 : 1 multiplexers with shared low-order select bits. Feed their outputs to a 2 : 1 multiplexer controlled by the high-order select bit.
 <iframe width="100%" height="400px" src="https://circuitverse.org/simulator/embed/44784" id="mux_04" scrolling="no" webkitAllowFullScreen mozAllowFullScreen allowFullScreen> </iframe>
 
 ### 16 : 1 multiplexer
 The 16 : 1 multiplexer has 16 inputs and 4 control signals.
 
-It can be implemented with **two** 8 : 1 multiplexers:
+For a 16 : 1 multiplexer, connect two 8 : 1 multiplexers to a final 2 : 1 stage. The most significant select bit chooses the group of eight.
 
 #### Truth Table
 {: .no_toc }
@@ -163,13 +163,13 @@ A de-multiplexer is equivalent to a single pole multiple way switch as shown in 
 <iframe width="100%" height="400px" src="https://circuitverse.org/simulator/embed/44769" id="demux_03" scrolling="no" webkitAllowFullScreen mozAllowFullScreen allowFullScreen> </iframe>
 
 ### 1 : 16 demultiplexer
-A 1 : 16 demultiplexer can be implemented using **two** 1 : 8 demultiplexers.
+To build a 1 : 16 demultiplexer, feed the same data and three low-order select bits to two enabled 1 : 8 devices. Use the high-order bit and its inverse to enable exactly one bank at a time.
 <iframe width="100%" height="400px" src="https://circuitverse.org/simulator/embed/44796" id="demux_04" scrolling="no" webkitAllowFullScreen mozAllowFullScreen allowFullScreen> </iframe>
 
 ## Applications of Demultiplexers
 - Arithmetic Logic Unit - The output of the ALU is fed as an input to the De-multiplexer, and the output of the demultiplexer is connected to a multiple register. The output of the ALU can be stored in multiple registers.
 
-- Serial to Parallel Converter - In this technique, serial data is given as an input to the De-multiplexer at a regular interval, and a counter is attached to the demultiplexer at the control input to detect the data signal at the output of the demultiplexer. When all data signals are stored, the output of the demux can be read out in parallel.
+- Serial to parallel conversion — Route each incoming bit to a separate storage element. A counter selects the destination, and only that element captures the bit. After a full word arrives, read the stored bits in parallel.
 
 {:.quiz}
 
@@ -193,9 +193,8 @@ A 1 : 16 demultiplexer can be implemented using **two** 1 : 8 demultiplexers.
    1. 3
    * 4
 
-4. How many output lines will be there in a demultiplexer if it has 3 selection lines ?
-
-   1. 1
+4. How many output lines does a full demultiplexer with three select lines have?
+   1. 8
+   * 1
    * 2
-   * 3
    * 4

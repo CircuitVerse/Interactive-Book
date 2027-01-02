@@ -189,17 +189,16 @@ This illustrates the idea that this is a greedy algorithm, and does not always r
 
 {:.quiz}
 
-1. ___  are known as diagonal mapping ?
-	* POS
-	* SOP
-	1. Entries
-	* Latches
+1. Can two cells that touch only at a corner form a pair in a four-variable K-map?
+   1. No, their addresses differ in two bits.
+   * Yes, any two cells containing 1 can form a pair.
+   * Yes, diagonal cells have identical addresses.
 
-2. K-map can be used to minimize functions of up to ___ variables ?
-	* 5
-	* 2
-	1. 6
-	*  3
+2. How many cells does a six-variable K-map contain?
+   * 6
+   * 32
+   1. 64
+   * 128
 
 3. In which K-map 16 cells are there ?
 	* 2-variable

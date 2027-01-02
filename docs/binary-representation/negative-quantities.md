@@ -21,17 +21,17 @@ has_children: false
 
 ## Signed and unsigned numbers
 
-Currently, we have just looked at **unsigned** numbers - they can only be positive, as there is no sign. However, sometimes we need to work with **negative numbers** too. To do this, we add a **sign bit** on the far left of the binary number, which indicates whether the number is positive (`0`) or negative(`1`).
+An **unsigned** binary number can represent zero or a positive integer. In **sign-magnitude** notation, the leftmost bit gives the sign (0 for positive, 1 for negative) and the remaining bits give the magnitude. This encoding has two representations of zero.
 
-For example, the number `10000011` would be `131` if the number is **unsigned**, but if the number is **signed**, the actual representation would be `-3`
+For example, the same eight bits `10000011` represent `131` unsigned, `-3` in sign-magnitude notation, and `-125` in two’s complement. Here is how to read them in sign-magnitude notation.
 
 -   The first bit `1` represents that the number is negative
 -   The remaining bits `0000011` represent the actual number, `3`
 
-The downside to using a signed number is that it removes one bit from the actual number representation, halving the maximum value.
+With eight bits, reserving one bit for the sign leaves seven magnitude bits.
 
 -   The minimum and maximum values for an `unsigned 8-bit` number would be `0` to <code>2<sup>8</sup>-1</code> (`0` to `255`)
--   The minimum and maximum values for a `signed 8-bit` number would be <code>-2<sup>7</sup>-1</code> to <code>2<sup>7</sup>-1</code> (`-127` to `127`)
+-   An 8-bit sign-magnitude number ranges from <code>−(2<sup>7</sup>−1)</code> to <code>2<sup>7</sup>−1</code> (`-127` to `127`).
 
 
 ## Complements in binary system
@@ -74,19 +74,19 @@ add 1               +           1
 	* -149
 	1. +17
 
-2.  The greatest negative number which can be stored in an 8-bit register using 2's complement arithmetic is ?
+2.  What is the most negative integer representable in 8-bit two’s complement?
 	* -256
 	* -255
 	1. -128
 	* -127
 
-3. The two's complement of the signed decimal number -78 is ?
+3. Which 8-bit two’s complement pattern represents −78?
     * 11001110
 	* 01001110
 	1. 10110010
 	* 10110001
 
-4. The range of positive numbers possible in an eight-bit two's complement system is ?
+4. Which range includes all nonnegative integers representable in 8-bit two’s complement?
     *  0 to 64
 	1. 0 to 127
 	* 0 to 256
