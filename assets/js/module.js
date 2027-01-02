@@ -21,26 +21,27 @@ bit_display[false] = "0";
 bit_display[true] = "1";
 bit.fill(false);
 
-function set_bits()
-{
-    if(isNaN(document.getElementById("value_A").value) || document.getElementById("value_A").value > 255 || document.getElementById("value_A").value < 0 || isNaN(document.getElementById("value_B").value) || document.getElementById("value_B").value < 0 || document.getElementById("value_B").value > 255)
-    {
-        document.getElementById("value_A").value = 0;
-        document.getElementById("value_B").value = 0;
-        alert("Only numbers between 0 and 255 can be entered.");
-        set_bits();
+function readByte(field) {
+    const value = field.value.trim();
+    return /^\d{1,3}$/.test(value) && Number(value) <= 255 ? Number(value) : null;
+}
+
+function set_bits() {
+    const fields = ["value_A", "value_B"].map(id => document.getElementById(id));
+    const values = fields.map(field => field.value === "" && !field.validity.badInput ? 0 : readByte(field));
+    const invalid = values.indexOf(null);
+    if (invalid !== -1) {
+        fields[invalid].reportValidity();
+        return;
     }
-    else
-    {
-        for(var i=0; i < 8; i++)
-        {
-            if((document.getElementById("value_A").value&Math.pow(2,i))>0) { bit_value = true; } else { bit_value = false; }
-            document.getElementById(i).innerHTML = bit_display[bit[i] = bit_value];
-            if((document.getElementById("value_B").value&Math.pow(2,i))>0) { bit_value = true; } else { bit_value = false; }
-            document.getElementById(i+8).innerHTML = bit_display[bit[i+8] = bit_value];
+    values.forEach((value, index) => {
+        for (let i = 0; i < 8; i++) {
+            const column = index * 8 + i;
+            bit[column] = Boolean(value & (1 << i));
+            document.getElementById(column).textContent = bit_display[bit[column]];
         }
-        do_bitwise();
-    }
+    });
+    do_bitwise(operator);
 }
 
 function toggle_bit(column)
@@ -92,7 +93,7 @@ function do_bitwise(operator)
         document.getElementById(i+16).innerHTML = bit_display[bit_value==true];
         if(bit_value) { decimal = decimal + Math.pow(2, i); }
     }
-    document.getElementById("result").innerHTML = decimal;
+    document.getElementById("byte-result").textContent = decimal;
 }
 
 
@@ -125,6 +126,7 @@ function show_result()
     }
     else
     {
+        document.getElementById("1_bool").style.display = "";
         document.getElementById("0_bool").style.backgroundImage = switch_display[bit_bool[0]];
     }
 
@@ -152,7 +154,7 @@ function show_result()
 function build() {
     let i, j;
     let placeholder = document.getElementById("table-placeholder");
-    let text = (document.getElementById("expression")).value;
+    let text = (document.getElementById("expression")).value.trim();
     if (text == "") {
         placeholder.innerHTML = "<div></div>";
         return;
@@ -163,8 +165,26 @@ function build() {
     }
     text = text.replace(/ /g, '');
     text = text.toUpperCase();
-    while (numOf(text, '(') > numOf(text, ')'))
-        text += ")";
+    // Reject empty groups and misplaced operators before building any rows.
+    let depth = 0;
+    let needsOperand = true;
+    for (const token of text) {
+        if (token === "(") {
+            depth++;
+            needsOperand = true;
+        } else if (/[A-Z01]/.test(token)) {
+            needsOperand = false;
+        } else if (needsOperand || (token === ")" && --depth < 0)) {
+            placeholder.textContent = "Invalid expression.";
+            return;
+        } else if (token === "+") {
+            needsOperand = true;
+        }
+    }
+    if (needsOperand || depth !== 0) {
+        placeholder.textContent = "Invalid expression.";
+        return;
+    }
     let variables = [];
     for (i = 0; i < text.length; i++) {
         if ((text[i] >= 'A' && text[i] <= 'Z')) {
@@ -197,107 +217,68 @@ function build() {
         string += "<td>" + solve(equation) + "</td></tr>";
     }
     string = "<table align='center' id='truth_generator'>" + string + "</tbody></table>";
-    if (string.indexOf("<td></td>") == -1)
-        placeholder.innerHTML = string;
-    else
-        placeholder.innerHTML = "<p>Invalid expression.</p>";
-
-    function numOf(text, search) {
-        let count = 0;
-        for (let i = 0; i < text.length; i++)
-            if (text[i] == search)
-                count++;
-        return count;
-    }
+    placeholder.innerHTML = string;
 
     function solve(equation) {
-        while (equation.indexOf("(") != -1) {
-            let start = equation.lastIndexOf("(");
-            let end = equation.indexOf(")", start);
-            if (start != -1)
-                equation = equation.substring(0, start)
-                    + solve(equation.substring(start + 1, end))
-                    + equation.substring(end + 1);
+        // Within each group, adjacent factors are ANDed before OR.
+        const groups = [];
+        let sum = 0, product = 1, factor = 1;
+        for (const token of equation) {
+            if (token === "'") {
+                factor ^= 1;
+            } else if (token === "+") {
+                sum |= product & factor;
+                product = factor = 1;
+            } else if (token === ")") {
+                factor = sum | (product & factor);
+                [sum, product] = groups.pop();
+            } else {
+                product &= factor;
+                if (token === "(") {
+                    groups.push([sum, product]);
+                    sum = 0;
+                    product = factor = 1;
+                } else {
+                    factor = Number(token);
+                }
+            }
         }
-        equation = equation.replace(/''/g, '');
-        equation = equation.replace(/0'/g, '1');
-        equation = equation.replace(/1'/g, '0');
-        for (let i = 0; i < equation.length - 1; i++)
-            if ((equation[i] == '0' || equation[i] == '1') && (equation[i + 1] == '0' || equation[i + 1] == '1'))
-                equation = equation.substring(0, i + 1) + '*' + equation.substring(i + 1, equation.length);
-        try {
-            let safeEval = eval;
-            let answer = safeEval(equation);
-            if (answer == 0)
-                return 0;
-            if (answer > 0)
-                return 1;
-            return '';
-        } catch (e) {
-            return '';
-        }
+        return sum | (product & factor);
     }
 }
-
 
 var subject_name = new Array("English", "Maths", "Science", "Computing", "History", "Geography", "French", "German");
 
-function decode()
-{
-    if(isNaN(document.getElementById("homework").value) | document.getElementById("homework").value < 0 | document.getElementById("homework").value > 255)
-    {
-        alert("The code must be a number between 0 and 255");
+function decode() {
+    const code = readByte(document.getElementById("homework"));
+    const subjects = document.getElementById("subjects");
+    if (code === null) {
+        subjects.textContent = "Enter a whole number from 0 to 255.";
+    } else if (code === 0) {
+        subjects.innerHTML = "<p>There is no homework today.</p>";
+    } else {
+        const names = subject_name.filter((_, i) => code & (1 << i));
+        subjects.innerHTML = "<p>Today's homework:</p><ul>" +
+            names.map(name => "<li>" + name + "</li>").join("") + "</ul>";
     }
-    else
-    {
-        var subject_text;
-        if(document.getElementById("homework").value == 0)
-        {
-            subject_text = "<p>There is no homework today.</p>";
-        }
-        else
-        {
-            subject_text = "<p>Today's homework:</p><ul>";
-            for(var i = 0; i<=78; i++)
-            {
-                if(document.getElementById("homework").value & Math.pow(2, i)) { subject_text = subject_text + "<li>" + subject_name[i] + "</li>"; }
-            }
-            subject_text = subject_text + "</ul>";
-        }
-        document.getElementById("subjects").innerHTML = subject_text;
-        document.getElementById("subjects").style.height = "auto";
-    }
+    subjects.style.height = "auto";
 }
 
-function update_display()
-{
-    var values = document.querySelectorAll('input[type="text_2"]');
-    var pixels = document.querySelectorAll('.pixel');
-
-    for(var i = 0; i<64; i+=8)
-    {
-        if(isNaN(values[i/8].value) || values[i/8].value > 255 || values[i/8].value < 0)
-        {
-            alert("Only enter numbers between 0 and 255.");
-            values[i/8].select();
+function update_display() {
+    const values = document.querySelectorAll('#values input');
+    const pixels = document.querySelectorAll('#display .pixel');
+    values.forEach((field, row) => {
+        const value = field.value === "" ? 0 : readByte(field);
+        field.setCustomValidity(value === null ? "Enter a whole number from 0 to 255." : "");
+        if (value === null) {
+            field.reportValidity();
+            return;
         }
-        else
-        {
-            for(var n = 0; n<8; n++)
-            {
-                if(values[i/8].value & Math.pow(2,n))
-                {
-                    pixels[i+(7-n)].style.backgroundColor = "#404040";
-                }
-                else
-                {
-                    pixels[i+(7-n)].style.backgroundColor = "#F0F0F0";
-                }
-            }
+        for (let n = 0; n < 8; n++) {
+            pixels[row * 8 + 7 - n].style.backgroundColor = value & (1 << n) ? "#404040" : "#F0F0F0";
         }
-    }
+    });
 }
-
 
 function PetrickMethod()
 {
@@ -1780,11 +1761,10 @@ function KarnaughMap(parentDivId, qmcRef) {
         svg.onmousemove = function (event) {
             canvasMouseMove(event);
         };
-        svg.onmouseup = function (event) {
-            canvasMouseUp(event);
-        };
-        svg.onmouseup = function (event) {
-            canvasMouseUp(event);
+        svg.onmouseleave = function () {
+            if (hooveredElement === -1) return;
+            hooveredElement = hooveredKVField = -1;
+            that.update();
         };
 
         createOverlays();
@@ -1793,11 +1773,11 @@ function KarnaughMap(parentDivId, qmcRef) {
 
     this.setNoOfVars = function (no) {
 
-        var c = parseInt(no);
-        if (c < 1 && c > 10)
+        var c = Number(no);
+        if (!Number.isInteger(c) || c < 1 || c > 8)
             return;
 
-        hooveredKVField = -1;
+        hooveredElement = hooveredKVField = -1;
         data.init(c);
         createOverlays();
 
@@ -1809,12 +1789,18 @@ function KarnaughMap(parentDivId, qmcRef) {
     };
 
     this.allowDontCares = function (type) {
-        if (type > 0) {
-            data.allowDontCare = true;
-        } else {
-            data.allowDontCare = false;
+        data.allowDontCare = Number(type) > 0;
+        if (!data.allowDontCare) {
+            for (const field of data.fields) {
+                if (field.value === 2) {
+                    field.value = 0;
+                    qmc.data.setFuncData(field.truthmapID, 0);
+                }
+            }
+            qmc.data.compute();
+            qmc.update();
+            data.compute();
         }
-        data.clear();
         this.update();
     };
 
@@ -1842,7 +1828,8 @@ function KarnaughMap(parentDivId, qmcRef) {
         var parent = document.getElementById(divId);
         if (!parent)
             console.log("KarnaughMap error: can not find an element with the given name: " + divId);
-        parent.setAttribute('style', 'position:relative;');
+        parent.style.position = 'relative';
+        parent.style.overflowX = 'auto';
 
         // remove old ones
         for (var i in overlays) {
@@ -2317,9 +2304,6 @@ function KarnaughMap(parentDivId, qmcRef) {
         event.preventDefault();
     }
 
-    function canvasMouseUp(event) {
-    }
-
     function canvasMouseMove(event) {
         var pos = getMouse(event);
 
@@ -2337,20 +2321,9 @@ function KarnaughMap(parentDivId, qmcRef) {
     }
 
     function getMouse(e) {
-        var element = document.getElementById(divId);
-        var offsetX = 0, offsetY = 0, mx, my;
-
-        // compute the total offset
-        if (element.offsetParent !== undefined) {
-            do {
-                offsetX += element.offsetLeft;
-                offsetY += element.offsetTop;
-            } while ((element = element.offsetParent));
-        }
-
-        mx = e.pageX - offsetX;
-        my = e.pageY - offsetY + document.getElementById("scrollcount").scrollTop;
-        console.log(mx + " " + my + " " + document.getElementById("scrollcount").scrollTop );
-        return {x: mx, y: my};
+        const point = svg.createSVGPoint();
+        point.x = e.clientX;
+        point.y = e.clientY;
+        return point.matrixTransform(svg.getScreenCTM().inverse());
     }
 }

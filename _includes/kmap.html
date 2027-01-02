@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
 
-    <meta name="viewport" content="width=240" />
+
     <script src="/assets/js/module.js"></script>
     <script language="JavaScript" type="text/javascript">
         var karnaugh = -1;
@@ -31,13 +31,13 @@
             var d = document.getElementById("select_dontShow").value;
             karnaugh.setDontShowResult(d);
         }
-	window.onload = run;
+	window.addEventListener('load', run);
     </script>
     <style type="text/css">
         .qmcMathFont{font-family:"Times New Roman",Georgia,Serif;font-size:30px}
     </style>
 </head>
-<body onload="run();">
+<body>
 
 <p>This Interactive Karnaugh-Map represents the function- <i>Y</i>&nbsp;=&nbsp;f(<i>x</i><sub><small>n</small></sub>,...,<i>x</i><sub><small>1</small></sub>, <i>x</i><sub><small>0</small></sub>).
     This function can manually be edited by a click on different cells in the K-map, or by pressing the button:'Random example' a random function can be generated.</p>

@@ -1,33 +1,27 @@
 
 
 <style>
-.container		{width: 450px; margin: auto; margin-top: -10px;}
-.circuit		{display: inline-block; float: left; width: 100%; min-width: 450px; border: 2px solid Grey; padding: 0px 5px 0px 5px; height: 460px; margin: 2px}
-.bulb			{float: left; background-image:url(/assets/images/bulb_off.png); width: 60px; height: 100px; margin: 80px 0px 0px 5px}
-.dark			{background-image:url(/assets/images/dark_off.png); background-repeat: no-repeat; width: 100px; height: 115px; margin: 10px; padding: 1px}
-.burglar		{background-image:url(/assets/images/burglar_off.png); background-repeat: no-repeat; width: 100px; height: 115px; margin: 10px; padding: 1px}
-.switch			{background-image:url(/assets/images/switch_off.png); background-repeat: no-repeat; width: 87px; height: 105px; margin: 25px 5px 15px 5px; padding: 1px}
-.label			{margin-top: 100px; text-align: center; font-style:italic}
-.drop 			{height: 110px; width: 110px; padding: 5px; border: 1px dashed black; float: left; margin: 75px -9px 0 -22px}
-.tile			{margin-left: 5px; float:left; max-width: 70px; max-height: 70px; height: 15%; width: 15%}
-#clipboard		{position: relative; float:right; width: 75px; height: 75px; border: 1px dotted green; margin: -2px 5px 5px 5px; overflow: hidden; text-align:center}
-#clipboard img	{padding: 2px; float:none}
-#clipboard img:hover {cursor: pointer;}
-img:hover {cursor: pointer;}
+#gate-exercise .container		{width: 450px; margin: auto; margin-top: -10px;}
+#gate-exercise .circuit		{display: inline-block; float: left; width: 100%; min-width: 450px; border: 2px solid Grey; padding: 0px 5px 0px 5px; height: 460px; margin: 2px}
+#gate-exercise .bulb			{float: left; background-image:url(/assets/images/bulb_off.png); width: 60px; height: 100px; margin: 80px 0px 0px 5px}
+#gate-exercise .dark			{background-image:url(/assets/images/dark_off.png); background-repeat: no-repeat; width: 100px; height: 115px; margin: 10px; padding: 1px}
+#gate-exercise .burglar		{background-image:url(/assets/images/burglar_off.png); background-repeat: no-repeat; width: 100px; height: 115px; margin: 10px; padding: 1px}
+#gate-exercise .switch			{background-image:url(/assets/images/switch_off.png); background-repeat: no-repeat; width: 87px; height: 105px; margin: 25px 5px 15px 5px; padding: 1px}
+#gate-exercise .label			{margin-top: 100px; text-align: center; font-style:italic}
+#gate-exercise .drop 			{height: 110px; width: 110px; padding: 5px; border: 1px dashed black; float: left; margin: 75px -9px 0 -22px}
+#gate-exercise .tile			{margin-left: 5px; float:left; max-width: 70px; max-height: 70px; height: 15%; width: 15%}
+#gate-exercise #clipboard		{position: relative; float:right; width: 75px; height: 75px; border: 1px dotted green; margin: -2px 5px 5px 5px; overflow: hidden; text-align:center}
+#gate-exercise #clipboard img	{padding: 2px; float:none}
+#gate-exercise #clipboard img:hover {cursor: pointer;}
 
 
 @media screen and (max-width: 849px) {
-.clipboard_div {padding-top: 10%;margin: 5%;}
+#gate-exercise .clipboard_div {padding-top: 10%;margin: 5%;}
 }
-@media screen and (max-width: 499px) {
-    p			{display: none}
-.circuit	{display: none}
-.tile		{display: none}
-    #too_small	{display: block; margin-top: -14px}
-}
-@media screen and (min-width: 500px) {
-    #too_small		{display: none}
-}
+#gate-exercise {max-width: 100%; overflow-x: auto;}
+#gate-exercise .tile {cursor: pointer; user-select: none;}
+#gate-exercise [role="button"]:focus-visible {outline: 3px solid #2784cc;}
+#gate-exercise .circuit {height: auto; box-sizing: border-box; padding-bottom: 24px;}
 </style>
 
 <script type="text/javascript">
@@ -97,20 +91,8 @@ function show_result(circuit_no)
     }
 }
 
-function disableSelection(target)
-{
-    if(typeof target.onselectstart!="undefined") //IE route
-        target.onselectstart=function(){return false;}
-    else if(typeof target.style.MozUserSelect!="undefined") //Firefox route
-        target.style.MozUserSelect="none";
-    else //All other route (ie: Opera)
-        target.onmousedown=function(){return false;}
-    target.style.cursor = "default";
-}
 </script>
-
-
-
+<section id="gate-exercise" aria-label="Logic gate exercises">
 <img src="/assets/images/AND_gate.png" alt="AND" class="tile">
 <img src="/assets/images/OR_gate.png" alt="OR" class="tile">
 <img src="/assets/images/NAND_gate.png" alt="NAND" class="tile">
@@ -119,7 +101,7 @@ function disableSelection(target)
 <img src="/assets/images/XNOR_gate.png" alt="NXOR" class="tile">
 <div class="clipboard_div"><div id="clipboard"></div></div>
 <p style="clear:left">You can also click/tap a symbol to copy it and then click/tap to paste it into the box. </p>
-<div style="display: inline-block">
+<div style="display: inline-block; min-width: 490px">
     <div class="circuit">
         <h2 align="center" >Two-Way Light Switch</h2>
         <p>In your house you probabably have a light with more than one switch - e.g. landing lights often have switches upstairs and downstairs.  Add the correct logic gate to the circuit and see if you can get this light work to work in the same way.  You can click on <em>Upstairs</em> and <em>Downstairs</em> switches to change them.</p>
@@ -148,71 +130,70 @@ function disableSelection(target)
             <div style="margin: 28px 5px 0px 0px; float: left"><img src="/assets/images/output.png" width="91" height="201" alt="Movement"></div>
             <div id="result1" class="bulb"></div></div>
     </div></div>
-<div id="too_small">Unfortunately your screen is too small to display this page correctly.  If you are using a tablet or phone you could try turning it round to landscape orientation.</div>
+
 
 <script type="text/javascript">
 
-    function receive_drop(e)
-    {
-        if(e.target.tagName == "IMG") { var drop_area = e.target.parentNode.id; } else { var drop_area = e.target.id; }
-        var answer_area = "R" + drop_area.substring(1);
-        e.preventDefault();
-        if(e.dataTransfer.getData('Text') != null && e.dataTransfer.getData('Text').substring(0,4) != "http")
-        {
-            document.getElementById(drop_area).innerHTML = e.dataTransfer.getData('Text');
-            document.getElementById(answer_area).value = image.getAttribute('alt');
-        }
-        e.cancelBubble = true;
-        show_result(1);
-        show_result(2);
-        return false;
+    (function () {
+    let selectedGate;
+    const exercise = document.getElementById('gate-exercise');
+    const clipboard = exercise.querySelector('#clipboard');
+    const tiles = Array.from(exercise.querySelectorAll('.tile'));
+
+    function displayGate(target, tile) {
+        const symbol = new Image();
+        symbol.src = tile.src;
+        symbol.alt = tile.alt;
+        target.replaceChildren(symbol);
     }
 
-    function clicked(e)
-    {
-        if(e.target.tagName == "IMG") { var drop_area = e.target.parentNode.id; } else { var drop_area = e.target.id; }
-        var answer_area = "R" + drop_area.substring(1);
-        e.preventDefault();
-        if(document.getElementById("clipboard").innerHTML > "")
-        {
-            document.getElementById(drop_area).innerHTML = document.getElementById("clipboard").innerHTML;
-            document.getElementById(answer_area).value = answer;
-            document.getElementById("clipboard").innerHTML = "";
-        }
-        e.cancelBubble = true;
-        show_result(1);
-        show_result(2);
-        return false;
+    function placeGate(slot, tile) {
+        if (!tile) return;
+        const circuit = slot.id.slice(1);
+        displayGate(slot, tile);
+        document.getElementById('R' + circuit).value = tile.alt;
+        slot.setAttribute('aria-label', slot.dataset.name + ': ' + tile.alt);
+        selectedGate = null;
+        clipboard.replaceChildren();
+        show_result(Number(circuit));
     }
 
-    function cancelEvent() { return false; }
-
-    var image, copied, answer;
-    disableSelection(document.body);
-
-    var drops = document.getElementsByClassName('drop'), i = drops.length;
-    while(i--) {
-        drops[i].ondragenter = cancelEvent;
-        drops[i].ondragover = cancelEvent;
-        drops[i].ondrop = function (event) { receive_drop(event || window.event); };
-        drops[i].ondragover = function () { return false; };
-        drops[i].onclick = function (event) { clicked(event || window.event); };
+    function keyboardButton(element, label) {
+        element.tabIndex = 0;
+        element.setAttribute('role', 'button');
+        element.setAttribute('aria-label', label);
+        element.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                if (!event.repeat) element.click();
+            }
+        });
     }
 
-    var imgs = document.getElementsByClassName('tile');
-    i = imgs.length;
-    while(i--) {
-        imgs[i].ondragstart = function (event) {
-            event = event || window.event;
-            event.dataTransfer.setData('Text', '<img src="'+this.src+'">');
-            image = this;
-        }
-        imgs[i].onclick = function (event) {
-            event = event || window.event;
-            document.getElementById("clipboard").innerHTML = '<img src="'+this.src+'">';
-            copied = this;
-            answer = this.getAttribute('alt');
-        }
-    }
-
+    tiles.forEach(tile => {
+        keyboardButton(tile, 'Select ' + tile.alt);
+        tile.ondragstart = event => event.dataTransfer.setData('application/x-circuitverse-gate', tile.alt);
+        tile.onclick = () => {
+            selectedGate = tile;
+            displayGate(clipboard, tile);
+        };
+    });
+    exercise.querySelectorAll('.drop').forEach(slot => {
+        slot.dataset.name = slot.closest('.circuit').querySelector('h2').textContent + ' gate';
+        keyboardButton(slot, slot.dataset.name);
+        slot.ondragover = event => event.preventDefault();
+        slot.ondrop = event => {
+            event.preventDefault();
+            const name = event.dataTransfer.getData('application/x-circuitverse-gate');
+            placeGate(slot, tiles.find(tile => tile.alt === name));
+        };
+        slot.onclick = () => placeGate(slot, selectedGate);
+    });
+    exercise.querySelectorAll('[onclick]').forEach(control => {
+        keyboardButton(control, control.textContent.trim());
+        control.setAttribute('aria-pressed', 'false');
+        control.addEventListener('click', () => control.setAttribute('aria-pressed', String(bit[control.id])));
+    });
+    })();
 </script>
+</section>
