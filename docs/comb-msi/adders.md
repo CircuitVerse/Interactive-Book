@@ -170,7 +170,7 @@ For unsigned operands, Cout = 1 means no borrow (A ≥ B). Cout = 0 means a borr
 
 {:.quiz}
 
-1. Which input pairs A, B give a half-adder sum bit of 0? Select all that apply.
+1. Which input pairs make the S output of a half adder zero? Select all that apply.
 	1. 0,0
 	* 0,1
 	* 1,0

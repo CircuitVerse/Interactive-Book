@@ -35,7 +35,7 @@ In second module, you can directly implement the flip-flop, which is edge sensit
 | Latches | Flip-flops |
 |:---|:---|
 | Respond throughout the active enable level | Sample at the active clock edge |
-| An enable can be driven by a clock phase or another control signal | A clock transition controls normal data capture |
+| A clock phase or another control signal can enable the latch | A clock transition controls normal data capture |
 | A transparent D latch follows D while enabled and holds its value otherwise | A D flip-flop holds its sampled value between active edges |
 
 Switching activity, circuit implementation and load determine power and timing. Compare the devices under the same operating conditions.
@@ -269,7 +269,7 @@ In this design, the master is enabled while the clock is high and the slave hold
 | Falling edge | 0 | 0 | Q(n) | Hold |
 | Falling edge | 0 | 1 | 0 | Reset |
 | Falling edge | 1 | 0 | 1 | Set |
-| Falling edge | 1 | 1 | Q(n)' | Toggle |
+| Falling edge | 1 | 1 | NOT Q(n) | Toggle |
 
 Here, Q(n) is the present state and Q(n+1) is the next state.
 

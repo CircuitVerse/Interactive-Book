@@ -163,7 +163,7 @@ A de-multiplexer is equivalent to a single pole multiple way switch as shown in 
 <iframe width="100%" height="400px" src="https://circuitverse.org/simulator/embed/44769" id="demux_03" scrolling="no" webkitAllowFullScreen mozAllowFullScreen allowFullScreen> </iframe>
 
 ### 1 : 16 demultiplexer
-To build a 1 : 16 demultiplexer, feed the same data and three low-order select bits to two enabled 1 : 8 devices. Use the high-order bit and its inverse to enable exactly one bank at a time.
+To build a 1 : 16 demultiplexer, feed the same data and three low-order select bits to two enabled 1 : 8 devices. Use complementary versions of the high-order bit to enable exactly one bank at a time.
 <iframe width="100%" height="400px" src="https://circuitverse.org/simulator/embed/44796" id="demux_04" scrolling="no" webkitAllowFullScreen mozAllowFullScreen allowFullScreen> </iframe>
 
 ## Applications of Demultiplexers

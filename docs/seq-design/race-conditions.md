@@ -31,7 +31,7 @@ Before getting into the _race around condition_, let us have a look at the JK fl
 | 1 | 1 | 0 | 1 | 0 | Set |
 | 1 | 1 | 1 | Opposite of previous | Opposite of previous | Toggle |
 
-Q and Q' are complementary outputs observed at the same time. With J = K = 1, one enabled update complements the previous Q.
+Q and its inverse are complementary outputs observed at the same time. With J = K = 1, one enabled update complements the previous Q.
 
 Now, let us look at the timing diagram of JK flip-flop.
 

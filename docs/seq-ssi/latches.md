@@ -39,7 +39,7 @@ Latches are basic storage elements that operate with signal levels (rather than 
 | Latches | Flip-flops |
 |:---|:---|
 | Respond throughout the active enable level | Sample at the active clock edge |
-| An enable can be driven by a clock phase or another control signal | A clock transition controls normal data capture |
+| A clock phase or another control signal can enable the latch | A clock transition controls normal data capture |
 | A transparent D latch follows D while enabled and holds its value otherwise | A D flip-flop holds its sampled value between active edges |
 
 Switching activity, circuit implementation and load determine power and timing. Compare the devices under the same operating conditions.
@@ -147,7 +147,7 @@ Both SR and JK latches store state through feedback. A JK latch also feeds the c
 
 ## Introduction
 
-Tie J and K together to form the T input. The table shows a single enabled update. A level-sensitive implementation may toggle repeatedly while T and the enable stay high.
+Tie J and K together to form the T input. The table shows a single enabled update. A level-sensitive implementation may toggle repeatedly while T and the enable signal stay high.
 
 ## State table 
 

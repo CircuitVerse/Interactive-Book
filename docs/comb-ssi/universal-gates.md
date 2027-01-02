@@ -99,7 +99,7 @@ Now that you have gotten the boolean expression to the required standard, you ca
 F = (A NAND B') NAND (C' NAND D)
 F = (A NAND (B NAND B)) NAND ((C NAND C) NAND D)
 ```
-Notice that there are input elements that are present in the negative form, namely `B'` and `C'`. You can represent them by using the NAND gate in order to realise the [NOT gate](#implementing-not-gate-1).
+Notice that there are input elements that are present in the complemented form, namely `NOT B` and `NOT C`. You can represent them by using the NAND gate in order to realise the [NOT gate](#implementing-not-gate-1).
 
 <iframe width="100%" height="300px" src="https://circuitverse.org/simulator/embed/93441" id="nand_gate_01" scrolling="no" webkitAllowFullScreen mozAllowFullScreen allowFullScreen></iframe>
 
@@ -145,7 +145,7 @@ Now that you have gotten the boolean expression to the required standard, you ca
 F = (A NOR B') NOR (C' NOR D)
 F = (A NOR (B NOR B)) NOR ((C NOR C) NOR D)
 ```
-Notice that there are input elements that are present in the negative form, namely `B'` and `C'`. You can represent them by using the NOR gate in order to realise the [NOT gate](#implementing-not-gate).
+Notice that there are input elements that are present in the complemented form, namely `NOT B` and `NOT C`. You can represent them by using the NOR gate in order to realise the [NOT gate](#implementing-not-gate).
 
 <iframe width="100%" height="300px" src="https://circuitverse.org/simulator/embed/97663" id="projectPreview" scrolling="no" webkitAllowFullScreen mozAllowFullScreen allowFullScreen></iframe>
 

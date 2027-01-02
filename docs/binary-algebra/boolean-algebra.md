@@ -70,7 +70,7 @@ Any variable when double negated gives the variable back.
  
 There are six Laws in Boolean Algebra. All six laws are described below in increasing order of importance.
  
-**Note:** AND, OR and NOT together can express every Boolean function. AND and OR alone cannot invert a variable.
+**Note:** The three gates AND, OR and NOT together can express every Boolean function. Without NOT, these gates cannot invert a variable.
  
 ### Commutative law
  
