@@ -1,3 +1,4 @@
+/* jshint esversion: 6 */
 var bit1 = new Array(8);
 var bit1_display = new Array(2);
 bit1_display[false] = "0";
