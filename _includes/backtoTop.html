@@ -1,19 +1,22 @@
 <div>
-    <button type="button" id="back-to-top" class="btn btn-info new back-to-top">
+    <button type="button" aria-label="Back to top" id="back-to-top" class="btn btn-info new back-to-top">
         <i class="fas fa-angle-up"></i>
     </button>
 </div>
 <script>
-    backToTop_Button = document.getElementById("back-to-top");
-    window.onscroll = () =>{
-        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-            backToTop_Button.style.display = "block";
-        } else {
-            backToTop_Button.style.display = "none";
+    (function () {
+        const button = document.getElementById('back-to-top');
+        function updateButton() {
+            button.style.display = window.scrollY > 20 ? 'block' : 'none';
         }
-    }
-    backToTop_Button.addEventListener("click", ()=>{
-        document.body.scrollTop = 0;
-        document.documentElement.scrollTop = 0;
-    })
+        window.addEventListener('scroll', updateButton);
+        window.addEventListener('pageshow', updateButton);
+        updateButton();
+        button.addEventListener('click', () => {
+            window.scrollTo(0, 0);
+            const top = document.getElementById('top') || document.body;
+            if (!top.hasAttribute('tabindex')) top.tabIndex = -1;
+            top.focus({ preventScroll: true });
+        });
+    })();
 </script>
