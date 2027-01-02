@@ -86,7 +86,7 @@ add 1               +           1
 	1. 10110010
 	* 10110001
 
-4. Which range includes all nonnegative integers representable in 8-bit two’s complement?
+4. What is the exact range of nonnegative integers representable in 8-bit two’s complement?
     *  0 to 64
 	1. 0 to 127
 	* 0 to 256

@@ -263,6 +263,8 @@ In this design, the master is enabled while the clock is high and the slave hold
 
 ## State table
 
+This table assumes that J and K remain stable throughout the high phase of the clock and meet the timing requirements at the falling edge. A brief pulse while the master is transparent can change its stored state even if the input returns to its previous value before the falling edge. The slave then copies that stored state.
+
 | Clock | J | K | Q(n+1) | Operation |
 |:---:|:-:|:-:|:------:|:----------:|
 | No falling edge | X | X | Q(n) | Hold |
