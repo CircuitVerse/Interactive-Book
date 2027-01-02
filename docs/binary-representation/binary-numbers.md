@@ -98,12 +98,12 @@ It is just like counting in decimal except we reach 10 much sooner.
 
 Let's tell you something more about conversion. Conversion from Binary to Decimal is quite a simple task. All you need to do is begin from the right. Follow the steps below:
 
--   **STEP 1:** Write the decimal value of each digit on top of them respectively. The value which you seek to write is 2<sup>(place value from right)</sup> beginning from 0 i.e., 2<sup>0</sup>, 2<sup>1</sup>, 2<sup>2</sup> &#x2026;. continuing up to 2<sup>7</sup>.
+-   **STEP 1:** Starting at the right, label the positions 2<sup>0</sup>, 2<sup>1</sup>, 2<sup>2</sup> and so on. For n bits, the leftmost position has weight 2<sup>n−1</sup>.
 -   **STEP 2:** Now, multiply each digit of binary number with its value.
 -   **STEP 3:** Add 'em all.
 -   **STEP 4:** Result is ready :)
 
-***Note: If the number is large, increase bits of the binary number on the left. Keep in mind that it's value will increase subsequently.***
+**Note:** Adding leading zeros preserves an unsigned value. For example, `11001` and `00011001` both represent 25. A new leading 1 adds the weight of its position.
 
 ```yaml
 Example ::

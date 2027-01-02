@@ -34,7 +34,7 @@ You can represent the clock signal as train of pulses, when ON time and OFF time
 
 In the above figure, train of pulses is considered as clock signal. This signal stays at logic High (5V) for some time and stays at logic Low (0V) for some other time. This pattern repeats with some time period. In this case, the time period will be equal to sum of ON time and OFF time.
 
-The reciprocal of the time period of clock signal is known as the frequency of the clock signal. All sequential circuits are operated with clock signal. So, the frequency at which the sequential circuits can be operated accordingly the clock signal frequency has to be chosen.
+Clock frequency is the reciprocal of the period. In a synchronous circuit, choose a period that allows the data path to settle before the next sampling edge. Asynchronous sequential circuits can change state without a periodic clock. An unclocked SR latch is one example.
 
 ## Types of triggering
 

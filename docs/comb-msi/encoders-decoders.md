@@ -45,7 +45,7 @@ Priority is given to the input lines.
 If two or more input line are 1 at the same time, then the input line with highest priority will be considered. 
 There are four input D0, D1, D2, D3 and two output Y0, Y1. 
 Out of the four input D3 has the highest priority and D0 has the lowest priority. 
-That means if D3 = 1 then Y1 Y1 = 11 irrespective of the other inputs. Similarly if D3 = 0 and D2 = 1 then Y1 Y0 = 10 irrespective of the other inputs.
+If D3 = 1, the output Y1 Y0 is 11 regardless of the other inputs. If D3 = 0 and D2 = 1, the output is 10 regardless of D1 and D0.
 
 ## Block diagram
 
@@ -71,7 +71,7 @@ The Octal to Binary Encoder encoder usually consists of 8 inputs lines and 3 out
 
 ## Hexadecimal to binary encoder
 
-The Hexadecimal to Binary Encoder encoder usually consists of 16 inputs lines and 3 outputs lines. The input is a number written in base 16 and the output is its corresponding equivalent number in base 2.
+A hexadecimal encoder has 16 input lines and four output lines. When exactly one input is active, the output is its four-bit binary index. For example, input F produces 1111.
 
 
 ## Decoder
@@ -79,7 +79,7 @@ The Hexadecimal to Binary Encoder encoder usually consists of 16 inputs lines an
 ## Introduction
 
 A decoder is a combinational circuit. 
-It has n input and to a maximum m = 2n outputs. 
+A full binary decoder with n address inputs has 2<sup>n</sup> outputs, one per address.
 Decoder is identical to a demultiplexer without any data input. 
 It performs operations which are exactly opposite to those of an encoder.
 
@@ -98,7 +98,7 @@ It performs operations which are exactly opposite to those of an encoder.
 ## 2-to-4 line decoder
 
 The block diagram of 2 to 4 line decoder is shown in the fig. 
-A and B are the two inputs where D through D are the four outputs. 
+A and B select one of four outputs, D0 through D3. With A as the most significant bit, 00 selects D0, 01 selects D1, 10 selects D2 and 11 selects D3.
 Truth table explains the operations of a decoder. 
 It shows that each output is 1 for only a specific combination of inputs.
 
@@ -144,8 +144,8 @@ It shows that each output is 1 for only a specific combination of inputs.
 	* 4047
 	* 4041
 
-5. By using only which of the gates decoder can be formed ?
-    * AND
-	1. OR
-	* NOT
+5. Given both the true and complemented address bits, which gate combines the matching literals for one active-high decoder output?
+    1. AND
+    * OR
+    * NOT
 

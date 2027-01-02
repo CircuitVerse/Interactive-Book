@@ -116,7 +116,7 @@ On the low going edge of the clock, the binary inputs B0, B1, B2, B3 will get lo
 Thus, the parallel loading takes place.
 
 ### Shift mode
-When the shift/load bar line is low (1), the AND gates 2, 4 and 6 become inactive. 
+When the shift/load control is high (1), AND gates 2, 4 and 6 are inactive.
 Hence, the parallel loading of the data becomes impossible. 
 But the AND gates 1,3 and 5 become active. 
 Therefore the shifting of data takes place from left-to-right bit-by-bit on the application of clock pulses. 
@@ -172,7 +172,7 @@ Shift registers can be applied in the following ways:
 
 
 ### Ring counter
-Similar to how the [Serial-in Serial-out](#serial-in-serial-out) register requires *'N'* clock pulses to shift *N* bit data, the *'N'* Ring Counter produces a sequence of 0s and 1s, by having the rightmost D flip-flop as input to the leftmost D flip-flop as opposed to applying data externally. That is, the output of the last flip-flop is connected to the output of the first flip-flop in the ring. These patterns of states (0s and 1s) are repeated every *'N'* clock cycles.
+Connect the last flip-flop’s Q output to the first flip-flop’s D input. On each active clock edge, the stored bits rotate by one position.
 
 The number of states in a Ring Counter are directly proportional to the number of flip-flops used.
 
@@ -192,7 +192,7 @@ Assume, the initial status of the D flip-flops from leftmost to rightmost is Q2Q
 |3  |0  |0  |0  |1  |
 
 
-Due to the absence of the clock signal, the initial status of the D flip-flops is Q2Q1Q0=001. This state will repeat every third positive edge transition of the clock signal.
+Initialize the register to 001 by setting Q0 and clearing Q1 and Q2. Clock edges rotate that pattern back to 001 after three steps. Without initialization, 000 would stay 000.
 
 Similarly, the following operations take place every positive edge of the clock cycle:
 - Serial input of the first D flip-flop gets the previous output of the third flip-flop. Thus, the present output of the first D flip-flop is equal to the previous output of the third flip-flop.
@@ -210,7 +210,7 @@ The 3-bit Johnson Ring counter also contains only a 3-bit SIPO shift register.
 
 Assume, initially, all the D flip-flops are cleared. So, Q2Q1Q0=000. Here, Q2 is the MSB & Q0 is the LSB.
 
-|No of positive edge of Clock|  Serial Input = Q0 | Q2(MSB) |   Q1   |cQ0(LSB)|
+|Clock edges|Serial input = NOT Q0 before the edge|Q2 (MSB)|Q1|Q0 (LSB)|
 |:--------------------------:|:------------------:|:-------:|:------:|:------:|
 |0  |-  |0  |0  |0  |
 |1  |1  |1  |0  |0  |
@@ -221,7 +221,7 @@ Assume, initially, all the D flip-flops are cleared. So, Q2Q1Q0=000. Here, Q2 is
 |6  |0  |0  |0  |0  |
 
 
-The initial status of the D flip-flops in the absence of the clock signal is Q2Q1Q0=000. This status repeats for every six positive edge transitions of the clock signal.
+Clearing all three stages gives 000. With inverted feedback, this initial pattern returns after six active edges.
 
 Similarly, the following operations take place for every positive edge of the clock signal.
 - Serial input of first D flip-flop gets the previous complemented output of the third flip-flop. So, the present output of the first D flip-flop is equal to the previous complemented output of the third flip-flop.

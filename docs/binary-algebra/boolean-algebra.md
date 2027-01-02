@@ -42,7 +42,7 @@ A . 0 = 0
  
 ### Identity rule
  
-As the rule states 'identity' which means that when 0 is added i.e., 'OR' and when 0 is 'OR' with a variable it gives the variable back.
+OR with 0 leaves a bit unchanged. AND with 1 also leaves it unchanged.
  
 ```yaml
 A + 0 = A
@@ -70,7 +70,7 @@ Any variable when double negated gives the variable back.
  
 There are six Laws in Boolean Algebra. All six laws are described below in increasing order of importance.
  
-**_Note: We can construct any digital circuit with the help of only two gates namely AND and OR along with NOT to use a respective variables in it's high or low state as required. Keep in mind that all laws are stated for us to design any digital circuit with the help of only AND and OR gate. Similarly, these laws are stated for the same._**
+**Note:** The three gates AND, OR and NOT together can express every Boolean function. Without NOT, these gates cannot invert a variable.
  
 ### Commutative law
  
@@ -85,7 +85,7 @@ A . B = B . A
  
 ### Associative law
  
-The position of parenthesis does not matter. The basic idea of this law is that which set of variables you resolve first is not a matter of fact.
+When a chain uses only AND or only OR, changing the grouping preserves the result. Mixing the two operations can change it. For example, with A = 1 and B = C = 0, (A + B)C = 0 while A + BC = 1.
  
 ```yaml
 Examples:
@@ -121,7 +121,7 @@ What do you do when you find two identical items while going to a track inside y
 Examples:
 A + A.B = A
 A(A + B) = A   //Here initial expression is reduced to A.A + A.B(Distributive Law) 
-               which can further be A + A.B(using Identity Law)
+               which can further be A + A.B(using the idempotence law)
 ```
  
 ### De Morgan's law
@@ -148,7 +148,7 @@ Try to implement any gate you wish to with the help of the simulator present bel
 | bit1 & bit2      | The AND(****&****) operator is used to compare two bits and gives a result equal to 1 if both the bits are 1, and it returns 0, if any one bit is 0.                                 |
 | bit1 &#124; bit2 | The OR(****&#124;****) operator is used to compare two bits and gives a result equal to 1 if anyone of the bit is 1 or both the bits are 1, and if both are 0 it returns 0.          |
 | bit1 ^ bit2      | The EXCLUSIVE-OR(****^****) also known as XOR(****^****) operator is used to compare two bits and returns 1 if any one of the bit is 1 and it returns 0 if both the bits are 0 or 1. |
-| ~bit1            | The COMPLEMENT(****~****) operator is similar to 1's complement and can be used to convert all the 1's to 0's and all the 1' to 0's of the operand.                                  |
+| ~bit1 | The complement operator flips every bit, changing 0 to 1 and 1 to 0. |
 
 {% include binary2.html %}
 
@@ -170,7 +170,7 @@ Try to implement any gate you wish to with the help of the simulator present bel
 4. `A(A + B)` is equivalent to `_________` ?
    1. A
    * (A'B')
-   * (A'B')
+   * B
    *  A'
 5. `(A')' = A` is known as `_________` ?
    1. Involution rule

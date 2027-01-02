@@ -68,9 +68,9 @@ The set $\\{M(1),0,1\\}$ is functionally complete (See section **Functionally Co
 1. Can one MUX block be said an universal logic block ?
    1. Yes
    * No
-2. Can one DEMUX block be said an universal logic block ?
-   1. Yes
-   * No
+2. Can a single active-high 1-to-2 DEMUX produce A OR B directly on either output, with A as data and B as select?
+   1. No. Its outputs are A AND B and A AND (NOT B).
+   * Yes. One output is high whenever B is high.
 3. Select the MUX-based gates which is/are possible ?
    * MUX-based XOR gate
    * MUX-based XNOR gate
