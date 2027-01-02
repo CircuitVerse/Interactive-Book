@@ -29,7 +29,10 @@ function readByte(field) {
 
 function set_bits() {
     const fields = ["value_A", "value_B"].map(id => document.getElementById(id));
-    const values = fields.map(field => field.value === "" && !field.validity.badInput ? 0 : readByte(field));
+    const values = fields.map(field => {
+        if (!field.validity.valid) return null;
+        return field.value === "" ? 0 : field.valueAsNumber;
+    });
     const invalid = values.indexOf(null);
     if (invalid !== -1) {
         fields[invalid].reportValidity();
